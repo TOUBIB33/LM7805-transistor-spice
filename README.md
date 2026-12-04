@@ -1,5 +1,5 @@
 # Modèle SPICE Transistor-Level — Régulateur Linéaire +5 V (type LM7805)
-
+[English version](README.en.md)
 Modèle SPICE complet au niveau composants (transistors bipolaires et JFET) d'un régulateur positif **+5,00 V** de type **LM7805**, conçu et validé pour les analyses **DC, thermiques, AC (stabilité de boucle) et transitoires** (démarrage, échelons de charge et limitation de courant).
 
 Contrairement aux macromodèles comportementaux classiques, cette modélisation reproduit fidèlement le comportement réel de la puce silicium : montée de la référence interne à la mise sous tension, saturation de l'étage de puissance en limitation de courant et sensibilité à l'ESR du condensateur de sortie.
