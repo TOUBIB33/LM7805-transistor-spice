@@ -3,6 +3,13 @@
 A full transistor-level SPICE model (BJTs and JFET) of a **+5.00 V** positive linear regulator (**LM7805** type), designed and validated for **DC, thermal, AC (loop stability), and transient analyses** (start-up, load steps, and current limiting).
 
 Unlike behavioral macromodels, this component-level implementation reproduces real silicon behavior: internal bandgap start-up, power-stage saturation under current limit, and sensitivity to output capacitor ESR.
+### Visual Simulation Results (TINA 9)
+
+**AC Loop Stability Analysis (Middlebrook Injection Method):**
+![Bode Plot - LM7805 Phase Margin](PHASE%20MARGING.JPG)
+
+**Transient Load-Step & Current-Limiting Response:**
+![Transient Simulation LM7805](TRANSIENT.JPG)
 
 ---
 
