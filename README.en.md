@@ -1,5 +1,5 @@
 # Transistor-Level SPICE Model — +5 V Linear Voltage Regulator (LM7805-type)
-
+[Version française](READNE.md)
 A full transistor-level SPICE model (BJTs and JFET) of a **+5.00 V** positive linear regulator (**LM7805** type), designed and validated for **DC, thermal, AC (loop stability), and transient analyses** (start-up, load steps, and current limiting).
 
 Unlike behavioral macromodels, this component-level implementation reproduces real silicon behavior: internal bandgap start-up, power-stage saturation under current limit, and sensitivity to output capacitor ESR.
