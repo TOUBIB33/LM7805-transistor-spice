@@ -54,7 +54,7 @@ Ce fichier isole la boucle de régulation (amplificateur d'erreur, étage de gai
 ![Diagramme de Bode - Marge de phase LM7805](PHASE%20MARGING.JPG)
 
 **Réponse transitoire aux échelons de charge et limitation de courant :**
-![Simulation transitoire LM7805](TRASIENT.JPG)
+![Simulation transitoire LM7805](TRANSIENT.JPG)
 
 ---
 
