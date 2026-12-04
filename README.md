@@ -48,6 +48,13 @@ Ce fichier isole la boucle de régulation (amplificateur d'erreur, étage de gai
 4. **Étage de gain PNP compensé Miller** : Compensation RC série (`1 kΩ` + `47 pF`) et résistance d'amortissement DC (`R_conv = 2 MΩ`) garantissant une convergence numérique rapide.
 5. **Étage de puissance Darlington & limitation de courant** : Limitation intégrée autour de **`1,35 A` à `1,45 A`** via résistance de détection `R_lim = 0,48 Ω`.
 6. **Pont diviseur interne & impédance de sortie HF** : Courant de repos d'environ `6,2 mA`, résistance série `2 mΩ`, inductance de bonding `50 nH` et diode de protection contre l'inversion `OUT > IN`.
+### Résultats visuels de simulation (TINA 9)
+
+**Analyse de stabilité AC (Méthode de Middlebrook) :**
+![Diagramme de Bode - Marge de phase LM7805](PHASE MARGING.JPG)
+
+**Réponse transitoire aux échelons de charge et limitation de courant :**
+![Simulation transitoire LM7805](TRASIENT.JPG)
 
 ---
 
