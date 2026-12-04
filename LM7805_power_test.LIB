@@ -1,0 +1,50 @@
+.SUBCKT LM7805_power_test 1 2 3 4 5
+* 1=IN (+12V), 2=GND, 3=OUT (vers charge + 10uF), 4=VREF_IN (2.4900V), 5=FB_TOP (5.000V)
+
+* 1. POLARISATION LOCALE
+R_bias_ref  1        bias_n   62k
+Q_bias_n    bias_n   bias_n   2        QNPN
+Q_tail      em_amp   bias_n   2        QNPN
+Q_gain_sink col_amp  bias_n   2        QNPN3
+
+* 2. AMPLIFICATEUR D'ERREUR WILSON + ETAGE DE GAIN PNP MILLER
+Q_amp_ref   diff_l   fb       em_ref   QNPN
+Re1         em_ref   em_amp   1500
+Q_amp       diff_r   4        em_amp_r QNPN
+Re2         em_amp_r em_amp   1500
+Q_mir_l     diff_l   mir_e_w  1        QPNP
+Q_mir_r     mir_e_w  mir_e_w  1        QPNP
+Q_mir_w     diff_r   diff_l   mir_e_w  QPNP
+R_diff_load diff_l   diff_r   12k
+Q_gain_d    gain_e   gain_e   1        QPNP_GAIN
+Q_gain      col_amp  diff_r   gain_e   QPNP_GAIN
+R_conv col_amp 2 2Meg
+R_comp      col_amp  comp_n   1000
+C_comp      comp_n   diff_r   47p
+
+* 3. ETAGE DE PUISSANCE DARLINGTON & LIMITATION DE COURANT
+Q_drv       1        col_amp  base_pwr QNPN
+R_drv_e     base_pwr out_sense 1k
+Q_pwr       1        base_pwr out_sense QNPN_PWR
+R_lim       out_sense out_int 0.48
+Q_lim       col_amp  out_sense out_int QNPN_LIM
+
+* 4. PONT DIVISEUR DE CONTRE-REACTION (6.2mA repos)
+R_fb1       5        fb       403
+R_fb2       fb       2        400
+
+* 5. IMPEDANCE DE SORTIE & PROTECTION
+Rout        out_int  r_node   2m
+Lout        r_node   3        50n
+Drev        3        1        DPROT
+
+* MODELES
+.MODEL QNPN      NPN (Is=1e-16 Bf=180 Vaf=120)
+.MODEL QNPN3     NPN (Is=3e-16 Bf=180 Vaf=120)
+.MODEL QNPN_LIM  NPN (Is=1e-16 Bf=150 Vaf=100)
+.MODEL QNPN_PWR  NPN (Is=1e-14 Bf=100 Vaf=80 Rb=0.15 Rc=0.04)
+.MODEL QPNP      PNP (Is=1e-16 Bf=100 Vaf=100)
+.MODEL QPNP_GAIN PNP (Is=6.5e-16 Bf=100 Vaf=100)
+.MODEL DPROT     D   (Is=1e-14 Rs=0.1)
+
+.ENDS LM7805_power_test
